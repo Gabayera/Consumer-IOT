@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img"><title>Separate writers for history, cache and alerts</title><desc>Publish a normalized event once. Three Kafka groups read the same stream and advance their offsets independently.</desc><rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1440" height="9" rx="0" fill="#006B61" stroke="none" stroke-width="1.5"/>
+<text x="56" y="58.95" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#006B61" font-weight="700">SENSOR CONSUMER     /     B   /   CONSUMER GROUPS</text>
+<text x="1384" y="58.95" text-anchor="end" font-family="Arial, sans-serif" font-size="17" fill="#456075" font-weight="700">CHOOSE FOR INDEPENDENT SCALING</text>
+<text x="54" y="126.4" text-anchor="start" font-family="Arial, sans-serif" font-size="44" fill="#132F48" font-weight="700">Separate writers for history, cache and alerts</text>
+<text x="56" y="174.05" text-anchor="start" font-family="Arial, sans-serif" font-size="23" fill="#456075" font-weight="400">Publish a normalized event once. Three Kafka groups read the same stream and advance their offsets independently.</text>
+<rect x="56" y="207" width="1328" height="2" rx="0" fill="#CAD8E2" stroke="none" stroke-width="1.5"/>
+<text x="138.0" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">INPUT</text>
+<text x="370.0" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">TRANSFORM</text>
+<text x="637.5" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">SHARED TOPIC</text>
+<text x="948.5" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">CONSUMER GROUPS</text>
+<text x="1252.0" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">DESTINATIONS</text>
+<rect x="56" y="362" width="164" height="132" rx="14" fill="#EFF4FA" stroke="#9BB1CC" stroke-width="2"/>
+<text x="138.0" y="404.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#335372" font-weight="700">Kafka</text>
+<text x="138.0" y="437.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">sensor topic</text>
+<text x="138.0" y="464.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Raw JSON</text>
+<rect x="265" y="346" width="210" height="164" rx="14" fill="#EAF3FF" stroke="#8CB2E4" stroke-width="2"/>
+<text x="370.0" y="390.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#2258A0" font-weight="700">Normalizer</text>
+<text x="370.0" y="423.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Parse zone fields</text>
+<text x="370.0" y="450.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Attach event ID</text>
+<text x="370.0" y="477.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Key by ID + zone</text>
+<rect x="520" y="346" width="235" height="164" rx="14" fill="#F0EDFD" stroke="#ADA0DC" stroke-width="2"/>
+<text x="637.5" y="390.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#57449E" font-weight="700">readings.v1</text>
+<text x="637.5" y="423.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Keyed by ID + zone</text>
+<text x="637.5" y="450.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">All measurements</text>
+<text x="637.5" y="477.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Retain for replay</text>
+<rect x="828" y="273" width="241" height="88" rx="14" fill="#EAF3FF" stroke="#8CB2E4" stroke-width="2"/>
+<text x="948.5" y="307.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#2258A0" font-weight="700">History group</text>
+<text x="948.5" y="340.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Deduplicate events</text>
+<rect x="1120" y="273" width="264" height="88" rx="14" fill="#E5F6F2" stroke="#78BFB1" stroke-width="2"/>
+<text x="1252.0" y="307.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#006B61" font-weight="700">PostgreSQL</text>
+<text x="1252.0" y="340.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Append every event</text>
+<polyline points="755,382.08 790,382.08 790,317.0 827,317.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="827,317.0 814.0,311.0 814.0,323.0" fill="#456075"/>
+<polyline points="1069,317.0 1119,317.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="1119,317.0 1106.0,311.0 1106.0,323.0" fill="#456075"/>
+<rect x="828" y="384" width="241" height="88" rx="14" fill="#EAF3FF" stroke="#8CB2E4" stroke-width="2"/>
+<text x="948.5" y="418.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#2258A0" font-weight="700">Cache group</text>
+<text x="948.5" y="451.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Check zone version</text>
+<rect x="1120" y="384" width="264" height="88" rx="14" fill="#E5F6F2" stroke="#78BFB1" stroke-width="2"/>
+<text x="1252.0" y="418.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#006B61" font-weight="700">Redis</text>
+<text x="1252.0" y="451.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Latest zone values</text>
+<polyline points="755,428.0 827,428.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="827,428.0 814.0,422.0 814.0,434.0" fill="#456075"/>
+<polyline points="1069,428.0 1119,428.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="1119,428.0 1106.0,422.0 1106.0,434.0" fill="#456075"/>
+<rect x="828" y="495" width="241" height="88" rx="14" fill="#FFF1E8" stroke="#E6A487" stroke-width="2"/>
+<text x="948.5" y="529.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#A03919" font-weight="700">Rule group</text>
+<text x="948.5" y="562.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Evaluate transitions</text>
+<rect x="1120" y="495" width="264" height="88" rx="14" fill="#FFF1E8" stroke="#E6A487" stroke-width="2"/>
+<text x="1252.0" y="529.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#A03919" font-weight="700">Alert outbox</text>
+<text x="1252.0" y="562.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Rule state → dispatcher</text>
+<polyline points="755,473.92 790,473.92 790,539.0 827,539.0" fill="none" stroke="#A03919" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="827,539.0 814.0,533.0 814.0,545.0" fill="#A03919"/>
+<polyline points="1069,539.0 1119,539.0" fill="none" stroke="#A03919" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="1119,539.0 1106.0,533.0 1106.0,545.0" fill="#A03919"/>
+<polyline points="220,428.0 264,428.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="264,428.0 251.0,422.0 251.0,434.0" fill="#456075"/>
+<polyline points="475,428.0 519,428.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="519,428.0 506.0,422.0 506.0,434.0" fill="#456075"/>
+<text x="720.0" y="626.65" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#456075" font-weight="400">Use the original event ID for deduplication. The controller ID repeats across many readings.</text>
+<rect x="56" y="651" width="1328" height="145" rx="12" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<text x="84" y="691.65" text-anchor="start" font-family="Arial, sans-serif" font-size="19" fill="#006B61" font-weight="700">When this helps</text>
+<text x="84" y="728.0" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#132F48" font-weight="400">A slow history writer can fall behind without blocking</text>
+<text x="84" y="757.0" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#132F48" font-weight="400">the other groups. Each group can replay its own offsets.</text>
+<rect x="718" y="673" width="1" height="100" rx="0" fill="#CAD8E2" stroke="none" stroke-width="1.5"/>
+<text x="748" y="691.65" text-anchor="start" font-family="Arial, sans-serif" font-size="19" fill="#A03919" font-weight="700">What changes</text>
+<text x="748" y="728.0" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#132F48" font-weight="400">Cache, history and alarms can disagree temporarily. Keep</text>
+<text x="748" y="757.0" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#132F48" font-weight="400">rule state isolated and track lag for every group.</text>
+<rect x="56" y="833" width="1328" height="1" rx="0" fill="#CAD8E2" stroke="none" stroke-width="1.5"/>
+<text x="56" y="869.6" text-anchor="start" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="400">B   /   Persist rule state and alert jobs together. A dispatcher retries webhooks outside the rule group.</text>
+<text x="1384" y="869.6" text-anchor="end" font-family="Arial, sans-serif" font-size="16" fill="#006B61" font-weight="700">03   /   05</text>
+</svg>

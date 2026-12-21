@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img"><title>One consumer with a durable outbox</title><desc>Save the reading, alarm decision and pending work in one transaction. Workers can retry delivery independently.</desc><rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1440" height="9" rx="0" fill="#006B61" stroke="none" stroke-width="1.5"/>
+<text x="56" y="58.95" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#006B61" font-weight="700">SENSOR CONSUMER     /     A   /   TRANSACTIONAL OUTBOX</text>
+<text x="1384" y="58.95" text-anchor="end" font-family="Arial, sans-serif" font-size="17" fill="#456075" font-weight="700">RECOMMENDED FOR THIS WORKLOAD</text>
+<text x="54" y="126.4" text-anchor="start" font-family="Arial, sans-serif" font-size="44" fill="#132F48" font-weight="700">One consumer with a durable outbox</text>
+<text x="56" y="174.05" text-anchor="start" font-family="Arial, sans-serif" font-size="23" fill="#456075" font-weight="400">Save the reading, alarm decision and pending work in one transaction. Workers can retry delivery independently.</text>
+<rect x="56" y="207" width="1328" height="2" rx="0" fill="#CAD8E2" stroke="none" stroke-width="1.5"/>
+<text x="146.0" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">INPUT</text>
+<text x="396.0" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">TRANSFORM</text>
+<text x="694.0" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">COMMIT TOGETHER</text>
+<text x="1005.0" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">BACKGROUND JOBS</text>
+<text x="1274.0" y="255.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="700">DESTINATIONS</text>
+<rect x="56" y="359" width="180" height="144" rx="14" fill="#EFF4FA" stroke="#9BB1CC" stroke-width="2"/>
+<text x="146.0" y="407.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#335372" font-weight="700">Kafka</text>
+<text x="146.0" y="440.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">sensor topic</text>
+<text x="146.0" y="467.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">One zone / event</text>
+<rect x="282" y="339" width="228" height="184" rx="14" fill="#EAF3FF" stroke="#8CB2E4" stroke-width="2"/>
+<text x="396.0" y="393.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#2258A0" font-weight="700">Consumer</text>
+<text x="396.0" y="426.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Parse and validate</text>
+<text x="396.0" y="453.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Check for duplicates</text>
+<text x="396.0" y="480.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Evaluate zone rule</text>
+<rect x="558" y="306" width="272" height="250" rx="14" fill="#E5F6F2" stroke="#78BFB1" stroke-width="2"/>
+<text x="694.0" y="365.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#006B61" font-weight="700">PostgreSQL</text>
+<text x="694.0" y="398.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Append history</text>
+<text x="694.0" y="425.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Update latest zone</text>
+<text x="694.0" y="452.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Save rule state</text>
+<text x="694.0" y="479.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Queue cache refresh</text>
+<text x="694.0" y="506.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Queue alarm changes</text>
+<rect x="894" y="285" width="222" height="128" rx="14" fill="#EAF3FF" stroke="#8CB2E4" stroke-width="2"/>
+<text x="1005.0" y="325.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#2258A0" font-weight="700">Cache worker</text>
+<text x="1005.0" y="358.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Read latest row</text>
+<text x="1005.0" y="385.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Check version</text>
+<rect x="894" y="449" width="222" height="128" rx="14" fill="#FFF1E8" stroke="#E6A487" stroke-width="2"/>
+<text x="1005.0" y="489.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#A03919" font-weight="700">Alert worker</text>
+<text x="1005.0" y="522.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Retry by alert ID</text>
+<text x="1005.0" y="549.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Track delivery</text>
+<rect x="1164" y="285" width="220" height="128" rx="14" fill="#E5F6F2" stroke="#78BFB1" stroke-width="2"/>
+<text x="1274.0" y="325.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#006B61" font-weight="700">Redis</text>
+<text x="1274.0" y="358.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">Last known values</text>
+<text x="1274.0" y="385.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">per ID and zone</text>
+<rect x="1164" y="449" width="220" height="128" rx="14" fill="#FFF1E8" stroke="#E6A487" stroke-width="2"/>
+<text x="1274.0" y="489.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#A03919" font-weight="700">Webhook</text>
+<text x="1274.0" y="522.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">One opening and</text>
+<text x="1274.0" y="549.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#132F48" font-weight="400">one recovery</text>
+<polyline points="236,431.0 281,431.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="281,431.0 268.0,425.0 268.0,437.0" fill="#456075"/>
+<polyline points="510,431.0 557,431.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="557,431.0 544.0,425.0 544.0,437.0" fill="#456075"/>
+<polyline points="830,349.0 893,349.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="893,349.0 880.0,343.0 880.0,355.0" fill="#456075"/>
+<polyline points="830,513.0 893,513.0" fill="none" stroke="#A03919" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="893,513.0 880.0,507.0 880.0,519.0" fill="#A03919"/>
+<polyline points="1116,349.0 1163,349.0" fill="none" stroke="#456075" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="1163,349.0 1150.0,343.0 1150.0,355.0" fill="#456075"/>
+<polyline points="1116,513.0 1163,513.0" fill="none" stroke="#A03919" stroke-width="2.7" stroke-linejoin="round"/>
+<polygon points="1163,513.0 1150.0,507.0 1150.0,519.0" fill="#A03919"/>
+<text x="720.0" y="616.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#456075" font-weight="400">Commit the Kafka offset only after PostgreSQL commits. A replay finds the existing event and skips its effects.</text>
+<rect x="56" y="651" width="1328" height="145" rx="12" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<text x="84" y="691.65" text-anchor="start" font-family="Arial, sans-serif" font-size="19" fill="#006B61" font-weight="700">Why start here</text>
+<text x="84" y="728.0" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#132F48" font-weight="400">One database holds history and the current alarm state.</text>
+<text x="84" y="757.0" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#132F48" font-weight="400">A Redis outage delays cache refreshes while ingestion runs.</text>
+<rect x="718" y="673" width="1" height="100" rx="0" fill="#CAD8E2" stroke="none" stroke-width="1.5"/>
+<text x="748" y="691.65" text-anchor="start" font-family="Arial, sans-serif" font-size="19" fill="#A03919" font-weight="700">Where it can stall</text>
+<text x="748" y="728.0" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#132F48" font-weight="400">A database outage pauses new alarm decisions. Monitor</text>
+<text x="748" y="757.0" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#132F48" font-weight="400">consumer lag and the age of each pending job queue.</text>
+<rect x="56" y="833" width="1328" height="1" rx="0" fill="#CAD8E2" stroke="none" stroke-width="1.5"/>
+<text x="56" y="869.6" text-anchor="start" font-family="Arial, sans-serif" font-size="16" fill="#456075" font-weight="400">A   /   Start with one service. Run cache and notification jobs as separate loops with independent retries.</text>
+<text x="1384" y="869.6" text-anchor="end" font-family="Arial, sans-serif" font-size="16" fill="#006B61" font-weight="700">02   /   05</text>
+</svg>

@@ -1,0 +1,6 @@
+logger:
+  file: logs/my_app.log
+  formatter: '[%(asctime)s] [%(process)d] [%(levelname)s] [Faker] [%(name)s] [%(funcName)s]
+    - %(message)s'
+kafka:
+  bootstrap_servers: "localhost:9092"

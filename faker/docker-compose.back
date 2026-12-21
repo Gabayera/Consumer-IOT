@@ -1,0 +1,30 @@
+services:
+  faker-app:
+    build: .
+    container_name: faker-app
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - kafka_bridge_network
+    restart: always
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    ports:
+      - "8080:8080"
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=Local-Kafka
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:29092
+    networks:
+      - kafka_bridge_network
+    restart: always
+
+  
+
+
+networks:
+  kafka_bridge_network:
+    external: true
